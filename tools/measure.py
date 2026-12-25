@@ -10,6 +10,7 @@ import jwt
 
 from agents.client import GatewayClient
 from services.auth import KEY
+from tools.gateway import credentials
 
 N = 300
 LLM = "/llm/v1/models/gemini-flash:generateContent"
@@ -28,7 +29,7 @@ def ms(call, n=N, pause=0.04):
 
 
 def main():
-    agent = GatewayClient("reader-agent-key", "reader-agent-test-secret", "fleet.read orders.read llm.invoke")
+    agent = GatewayClient(*credentials("reader-agent"), "fleet.read orders.read llm.invoke")
     direct = httpx.Client()
     claims = {"iss": "apigee-agent-gateway", "aud": "backends", "sub": "measure", "exp": time.time() + 600}
     ident = {"X-Gateway-Identity": jwt.encode(claims, KEY, algorithm="HS256")}

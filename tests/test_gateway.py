@@ -6,6 +6,8 @@ import uuid
 import httpx
 import pytest
 
+from tools.gateway import credentials
+
 pytestmark = pytest.mark.gateway
 
 
@@ -24,12 +26,12 @@ def test_made_up_token(anonymous):
 
 
 def test_wrong_secret(anonymous):
-    r = anonymous.post("/oauth/v1/token", auth=("reader-agent-key", "wrong"), data={"grant_type": "client_credentials"})
+    r = anonymous.post("/oauth/v1/token", auth=(credentials("reader-agent")[0], "wrong"), data={"grant_type": "client_credentials"})
     assert r.status_code == 401
 
 
 def test_cannot_ask_for_a_scope_its_products_do_not_give(anonymous):
-    r = anonymous.post("/oauth/v1/token", auth=("reader-agent-key", "reader-agent-test-secret"),
+    r = anonymous.post("/oauth/v1/token", auth=credentials("reader-agent"),
                        data={"grant_type": "client_credentials", "scope": "fleet.write"})
     assert r.status_code >= 400 or "fleet.write" not in r.json().get("scope", "")
 
@@ -120,8 +122,8 @@ async def test_agent_over_mcp(agent):
     from mcp import ClientSession, StdioServerParameters
     from mcp.client.stdio import stdio_client
 
-    env = os.environ | {"AGENT_KEY": "reader-agent-key", "AGENT_SECRET": "reader-agent-test-secret",
-                        "AGENT_SCOPE": "fleet.read orders.read"}
+    key, secret = credentials("reader-agent")
+    env = os.environ | {"AGENT_KEY": key, "AGENT_SECRET": secret, "AGENT_SCOPE": "fleet.read orders.read"}
     server = StdioServerParameters(command=sys.executable, args=["-m", "agents.mcp_server"], env=env)
     async with stdio_client(server) as io:
         async with ClientSession(*io) as session:

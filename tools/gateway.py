@@ -48,6 +48,13 @@ def deploy():
     print(httpx.get(f"{ADMIN}/tree").text)
 
 
+def credentials(app: str) -> tuple[str, str]:
+    """Key and secret that the emulator issued to an app."""
+    apps = httpx.get(f"{ADMIN}/test/developerapps").raise_for_status().json()
+    cred = next(a for a in apps if a["name"] == app)["credentials"][0]
+    return cred["consumerKey"], cred["consumerSecret"]
+
+
 def stop():
     subprocess.run(["docker", "rm", "-f", NAME], check=True)
 

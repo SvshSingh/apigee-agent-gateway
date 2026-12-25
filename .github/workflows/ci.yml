@@ -36,10 +36,6 @@ jobs:
           nohup python -m tools.serve > services.log 2>&1 &
           python -m tools.gateway start
       - run: python -m tools.gateway deploy
-      - name: Debug
-        run: |
-          for p in developerapps apps products developers maps; do echo "DBG $p"; curl -s localhost:8080/v1/emulator/test/$p | head -c 1500; echo; done
-          curl -s -i -u reader-agent-key:reader-agent-test-secret -d grant_type=client_credentials localhost:8998/oauth/v1/token | sed "s/^/DBG /"
       - run: pytest -q -m gateway
       - run: python -m tools.measure
       - uses: actions/upload-artifact@v4
