@@ -2,6 +2,7 @@
 import os
 import sys
 import uuid
+from concurrent.futures import ThreadPoolExecutor
 
 import httpx
 import pytest
@@ -96,6 +97,17 @@ def test_graphql_too_deep(agent):
 def test_request_quota(agent):
     codes = [agent("trial-agent").request("GET", "/fleet/v1/robots").status_code for _ in range(7)]
     assert codes == [200] * 5 + [429] * 2
+
+
+def test_burst_is_stopped_for_the_agent_that_causes_it_only(agent):
+    bursting, other = agent("support-agent"), agent("operator-agent")
+    bursting.token()
+    with ThreadPoolExecutor(20) as pool:
+        answers = list(pool.map(lambda _: bursting.request("GET", "/orders/v1/orders/o1"), range(60)))
+    stopped = [r for r in answers if r.status_code == 429]
+    assert stopped and all("SpikeArrestViolation" in r.text for r in stopped)
+    assert {r.status_code for r in answers} == {200, 429}
+    assert other.request("GET", "/orders/v1/orders/o1").status_code == 200
 
 
 def test_token_quota_blocks_before_the_model_is_called(agent):

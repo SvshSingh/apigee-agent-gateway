@@ -55,6 +55,7 @@ def main():
         else:
             miss.append(took)
             spent += tokens
+        time.sleep(0.05)
     res["llm_cache"] = {"calls": 60, "distinct_prompts": 20, "hits": len(hit),
                         "reached_model": direct.get("http://localhost:9003/calls").json()["count"] - before,
                         "p50_miss_ms": round(st.median(miss), 1),
