@@ -1,0 +1,11 @@
+[
+  {
+    "name": "gateway-config",
+    "encrypted": true,
+    "scope": "environment",
+    "environment": "test",
+    "entries": {
+      "jwt_key": "local-test-key-not-a-real-secret-0123456789"
+    }
+  }
+]

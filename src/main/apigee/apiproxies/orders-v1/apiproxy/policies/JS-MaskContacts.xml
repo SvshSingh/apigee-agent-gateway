@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Javascript name="JS-MaskContacts" timeLimit="200">
+  <ResourceURL>jsc://mask-contacts.js</ResourceURL>
+</Javascript>

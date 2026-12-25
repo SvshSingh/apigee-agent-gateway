@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExtractVariables name="EV-Model">
+  <Source>request</Source>
+  <VariablePrefix>llm</VariablePrefix>
+  <URIPath>
+    <Pattern ignoreCase="false">/models/{model}:generateContent</Pattern>
+  </URIPath>
+</ExtractVariables>

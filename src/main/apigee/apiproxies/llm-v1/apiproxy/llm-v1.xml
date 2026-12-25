@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<APIProxy revision="1" name="llm-v1">
+  <DisplayName>llm-v1</DisplayName>
+  <Description>LLM gateway: prompt rate limit, token quota per API product, and a cache for repeated prompts.</Description>
+  <BasePaths>/llm/v1</BasePaths>
+</APIProxy>

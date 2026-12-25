@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PromptTokenLimit name="PTL-Prompt">
+  <Identifier ref="client_id"/>
+  <Rate>6000pm</Rate>
+  <UserPromptSource>{jsonPath('$.contents[-1].parts[-1].text',request.content,true)}</UserPromptSource>
+</PromptTokenLimit>

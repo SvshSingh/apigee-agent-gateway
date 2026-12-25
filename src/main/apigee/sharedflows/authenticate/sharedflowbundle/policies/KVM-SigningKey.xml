@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<KeyValueMapOperations name="KVM-SigningKey" mapIdentifier="gateway-config">
+  <Scope>environment</Scope>
+  <ExpiryTimeInSecs>300</ExpiryTimeInSecs>
+  <Get assignTo="private.jwt_key">
+    <Key>
+      <Parameter>jwt_key</Parameter>
+    </Key>
+  </Get>
+</KeyValueMapOperations>

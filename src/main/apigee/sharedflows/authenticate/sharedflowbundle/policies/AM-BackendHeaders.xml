@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AssignMessage name="AM-BackendHeaders">
+  <Remove>
+    <Headers>
+      <Header name="Authorization"/>
+    </Headers>
+  </Remove>
+  <Set>
+    <Headers>
+      <Header name="X-Gateway-Identity">{gateway.identity}</Header>
+    </Headers>
+  </Set>
+</AssignMessage>

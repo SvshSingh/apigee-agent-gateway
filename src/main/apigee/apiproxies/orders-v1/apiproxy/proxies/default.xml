@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ProxyEndpoint name="default">
+  <PreFlow name="PreFlow">
+    <Request>
+      <Step>
+        <Name>FC-Authenticate</Name>
+      </Step>
+    </Request>
+    <Response/>
+  </PreFlow>
+  <Flows>
+    <Flow name="listOrders">
+      <Condition>(proxy.pathsuffix MatchesPath "/orders") and (request.verb = "GET")</Condition>
+      <Request>
+        <Step>
+          <Name>OA-RequireRead</Name>
+        </Step>
+      </Request>
+      <Response>
+        <Step>
+          <Name>JS-MaskContacts</Name>
+        </Step>
+      </Response>
+    </Flow>
+    <Flow name="getOrder">
+      <Condition>(proxy.pathsuffix MatchesPath "/orders/*") and (request.verb = "GET")</Condition>
+      <Request>
+        <Step>
+          <Name>OA-RequireRead</Name>
+        </Step>
+      </Request>
+      <Response>
+        <Step>
+          <Name>JS-MaskContacts</Name>
+        </Step>
+      </Response>
+    </Flow>
+    <Flow name="queryOrders">
+      <Condition>(proxy.pathsuffix MatchesPath "/graphql") and (request.verb = "POST")</Condition>
+      <Request>
+        <Step>
+          <Name>OA-RequireRead</Name>
+        </Step>
+        <Step>
+          <Name>GQL-LimitQuery</Name>
+        </Step>
+      </Request>
+      <Response>
+      </Response>
+    </Flow>
+    <Flow name="notFound">
+      <Request>
+        <Step>
+          <Name>RF-NoSuchOperation</Name>
+        </Step>
+      </Request>
+      <Response>
+      </Response>
+    </Flow>
+  </Flows>
+  <PostFlow name="PostFlow">
+    <Request/>
+    <Response>
+    </Response>
+  </PostFlow>
+  <HTTPProxyConnection>
+    <BasePath>/orders/v1</BasePath>
+  </HTTPProxyConnection>
+  <RouteRule name="default">
+    <TargetEndpoint>default</TargetEndpoint>
+  </RouteRule>
+</ProxyEndpoint>

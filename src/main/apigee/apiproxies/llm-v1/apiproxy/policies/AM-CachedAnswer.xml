@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AssignMessage name="AM-CachedAnswer">
+  <Set>
+    <Headers>
+      <Header name="X-Cache">hit</Header>
+    </Headers>
+    <Payload contentType="application/json">{llm.cached_answer}</Payload>
+    <StatusCode>200</StatusCode>
+  </Set>
+</AssignMessage>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OAuthV2 name="OA-VerifyToken">
+  <Operation>VerifyAccessToken</Operation>
+</OAuthV2>

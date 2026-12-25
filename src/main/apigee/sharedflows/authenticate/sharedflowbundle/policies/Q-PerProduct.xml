@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Quota name="Q-PerProduct">
+  <UseQuotaConfigInAPIProduct stepName="OA-VerifyToken">
+    <DefaultConfig>
+      <Allow>60</Allow>
+      <Interval>1</Interval>
+      <TimeUnit>minute</TimeUnit>
+    </DefaultConfig>
+  </UseQuotaConfigInAPIProduct>
+  <Identifier ref="client_id"/>
+  <Distributed>true</Distributed>
+  <Synchronous>true</Synchronous>
+</Quota>

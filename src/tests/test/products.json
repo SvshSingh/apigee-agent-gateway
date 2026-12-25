@@ -1,0 +1,357 @@
+[
+  {
+    "name": "fleet-read",
+    "displayName": "fleet-read",
+    "description": "See robots",
+    "approvalType": "auto",
+    "environments": [
+      "test"
+    ],
+    "scopes": [
+      "fleet.read"
+    ],
+    "attributes": [
+      {
+        "name": "access",
+        "value": "private"
+      }
+    ],
+    "operationGroup": {
+      "operationConfigType": "proxy",
+      "operationConfigs": [
+        {
+          "apiSource": "fleet-v1",
+          "operations": [
+            {
+              "resource": "/robots",
+              "methods": [
+                "GET"
+              ]
+            },
+            {
+              "resource": "/robots/*",
+              "methods": [
+                "GET"
+              ]
+            }
+          ],
+          "quota": {
+            "limit": "1200",
+            "interval": "1",
+            "timeUnit": "minute"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "fleet-control",
+    "displayName": "fleet-control",
+    "description": "Command robots",
+    "approvalType": "auto",
+    "environments": [
+      "test"
+    ],
+    "scopes": [
+      "fleet.write"
+    ],
+    "attributes": [
+      {
+        "name": "access",
+        "value": "private"
+      }
+    ],
+    "operationGroup": {
+      "operationConfigType": "proxy",
+      "operationConfigs": [
+        {
+          "apiSource": "fleet-v1",
+          "operations": [
+            {
+              "resource": "/robots/*/commands",
+              "methods": [
+                "POST"
+              ]
+            }
+          ],
+          "quota": {
+            "limit": "60",
+            "interval": "1",
+            "timeUnit": "minute"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "orders-read",
+    "displayName": "orders-read",
+    "description": "See orders, contacts masked",
+    "approvalType": "auto",
+    "environments": [
+      "test"
+    ],
+    "scopes": [
+      "orders.read"
+    ],
+    "attributes": [
+      {
+        "name": "access",
+        "value": "private"
+      }
+    ],
+    "operationGroup": {
+      "operationConfigType": "proxy",
+      "operationConfigs": [
+        {
+          "apiSource": "orders-v1",
+          "operations": [
+            {
+              "resource": "/orders",
+              "methods": [
+                "GET"
+              ]
+            },
+            {
+              "resource": "/orders/*",
+              "methods": [
+                "GET"
+              ]
+            }
+          ],
+          "quota": {
+            "limit": "1200",
+            "interval": "1",
+            "timeUnit": "minute"
+          }
+        },
+        {
+          "apiSource": "orders-v1",
+          "operations": [
+            {
+              "resource": "/graphql",
+              "methods": [
+                "POST"
+              ]
+            }
+          ],
+          "quota": {
+            "limit": "600",
+            "interval": "1",
+            "timeUnit": "minute"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "orders-contacts",
+    "displayName": "orders-contacts",
+    "description": "See customer contact details",
+    "approvalType": "auto",
+    "environments": [
+      "test"
+    ],
+    "scopes": [
+      "orders.pii"
+    ],
+    "attributes": [
+      {
+        "name": "access",
+        "value": "private"
+      }
+    ],
+    "operationGroup": {
+      "operationConfigType": "proxy",
+      "operationConfigs": [
+        {
+          "apiSource": "orders-v1",
+          "operations": [
+            {
+              "resource": "/orders",
+              "methods": [
+                "GET"
+              ]
+            },
+            {
+              "resource": "/orders/*",
+              "methods": [
+                "GET"
+              ]
+            }
+          ],
+          "quota": {
+            "limit": "1200",
+            "interval": "1",
+            "timeUnit": "minute"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "llm-standard",
+    "displayName": "llm-standard",
+    "description": "LLM access, 100,000 tokens a minute",
+    "approvalType": "auto",
+    "environments": [
+      "test"
+    ],
+    "scopes": [
+      "llm.invoke"
+    ],
+    "attributes": [
+      {
+        "name": "access",
+        "value": "private"
+      }
+    ],
+    "operationGroup": {
+      "operationConfigType": "proxy",
+      "operationConfigs": [
+        {
+          "apiSource": "llm-v1",
+          "operations": [
+            {
+              "resource": "/models/*",
+              "methods": [
+                "POST"
+              ]
+            }
+          ],
+          "quota": {
+            "limit": "600",
+            "interval": "1",
+            "timeUnit": "minute"
+          }
+        }
+      ]
+    },
+    "llmOperationGroup": {
+      "operationConfigs": [
+        {
+          "apiSource": "llm-v1",
+          "llmOperations": [
+            {
+              "resource": "/models/*",
+              "methods": [
+                "POST"
+              ],
+              "model": "gemini-flash"
+            }
+          ],
+          "llmTokenQuota": {
+            "limit": "100000",
+            "interval": "1",
+            "timeUnit": "minute"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "llm-trial",
+    "displayName": "llm-trial",
+    "description": "LLM access, 100 tokens a minute",
+    "approvalType": "auto",
+    "environments": [
+      "test"
+    ],
+    "scopes": [
+      "llm.invoke"
+    ],
+    "attributes": [
+      {
+        "name": "access",
+        "value": "private"
+      }
+    ],
+    "operationGroup": {
+      "operationConfigType": "proxy",
+      "operationConfigs": [
+        {
+          "apiSource": "llm-v1",
+          "operations": [
+            {
+              "resource": "/models/*",
+              "methods": [
+                "POST"
+              ]
+            }
+          ],
+          "quota": {
+            "limit": "600",
+            "interval": "1",
+            "timeUnit": "minute"
+          }
+        }
+      ]
+    },
+    "llmOperationGroup": {
+      "operationConfigs": [
+        {
+          "apiSource": "llm-v1",
+          "llmOperations": [
+            {
+              "resource": "/models/*",
+              "methods": [
+                "POST"
+              ],
+              "model": "gemini-flash"
+            }
+          ],
+          "llmTokenQuota": {
+            "limit": "100",
+            "interval": "1",
+            "timeUnit": "minute"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "fleet-trial",
+    "displayName": "fleet-trial",
+    "description": "See robots, 5 calls a minute",
+    "approvalType": "auto",
+    "environments": [
+      "test"
+    ],
+    "scopes": [
+      "fleet.read"
+    ],
+    "attributes": [
+      {
+        "name": "access",
+        "value": "private"
+      }
+    ],
+    "operationGroup": {
+      "operationConfigType": "proxy",
+      "operationConfigs": [
+        {
+          "apiSource": "fleet-v1",
+          "operations": [
+            {
+              "resource": "/robots",
+              "methods": [
+                "GET"
+              ]
+            },
+            {
+              "resource": "/robots/*",
+              "methods": [
+                "GET"
+              ]
+            }
+          ],
+          "quota": {
+            "limit": "5",
+            "interval": "1",
+            "timeUnit": "minute"
+          }
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LLMTokenQuota name="LTQ-Count" type="flexi">
+  <CountOnly>true</CountOnly>
+  <SharedName>llm-tokens</SharedName>
+  <UseQuotaConfigInAPIProduct stepName="OA-RequireInvoke">
+    <DefaultConfig>
+      <Allow>1000</Allow>
+      <Interval>1</Interval>
+      <TimeUnit>minute</TimeUnit>
+    </DefaultConfig>
+  </UseQuotaConfigInAPIProduct>
+  <Distributed>true</Distributed>
+  <Synchronous>true</Synchronous>
+  <LLMTokenUsageSource>{jsonPath('$.usageMetadata.totalTokenCount',response.content,true)}</LLMTokenUsageSource>
+  <LLMModelSource>{llm.model}</LLMModelSource>
+</LLMTokenQuota>

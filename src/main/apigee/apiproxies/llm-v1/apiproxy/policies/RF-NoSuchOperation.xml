@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RaiseFault name="RF-NoSuchOperation">
+  <FaultResponse>
+    <Set>
+      <StatusCode>404</StatusCode>
+      <ReasonPhrase>Not Found</ReasonPhrase>
+      <Payload contentType="application/json">{"error": "no such operation"}</Payload>
+    </Set>
+  </FaultResponse>
+</RaiseFault>

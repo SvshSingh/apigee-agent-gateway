@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LLMTokenQuota name="LTQ-Enforce" type="flexi">
+  <EnforceOnly>true</EnforceOnly>
+  <SharedName>llm-tokens</SharedName>
+  <UseQuotaConfigInAPIProduct stepName="OA-RequireInvoke">
+    <DefaultConfig>
+      <Allow>1000</Allow>
+      <Interval>1</Interval>
+      <TimeUnit>minute</TimeUnit>
+    </DefaultConfig>
+  </UseQuotaConfigInAPIProduct>
+  <Distributed>true</Distributed>
+  <Synchronous>true</Synchronous>
+  <LLMModelSource>{llm.model}</LLMModelSource>
+</LLMTokenQuota>

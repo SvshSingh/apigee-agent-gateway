@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GraphQL name="GQL-LimitQuery">
+  <Source>request</Source>
+  <OperationType>query</OperationType>
+  <MaxDepth>4</MaxDepth>
+  <MaxCount>10</MaxCount>
+  <Action>parse</Action>
+</GraphQL>

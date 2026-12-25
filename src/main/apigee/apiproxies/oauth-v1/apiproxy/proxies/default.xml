@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ProxyEndpoint name="default">
+  <PreFlow name="PreFlow">
+    <Request>
+    </Request>
+    <Response/>
+  </PreFlow>
+  <Flows>
+    <Flow name="issueToken">
+      <Condition>(proxy.pathsuffix MatchesPath "/token") and (request.verb = "POST")</Condition>
+      <Request>
+        <Step>
+          <Name>OA-GenerateToken</Name>
+        </Step>
+      </Request>
+      <Response>
+      </Response>
+    </Flow>
+    <Flow name="notFound">
+      <Request>
+        <Step>
+          <Name>RF-NoSuchOperation</Name>
+        </Step>
+      </Request>
+      <Response>
+      </Response>
+    </Flow>
+  </Flows>
+  <PostFlow name="PostFlow">
+    <Request/>
+    <Response>
+    </Response>
+  </PostFlow>
+  <HTTPProxyConnection>
+    <BasePath>/oauth/v1</BasePath>
+  </HTTPProxyConnection>
+  <RouteRule name="none"/>
+</ProxyEndpoint>

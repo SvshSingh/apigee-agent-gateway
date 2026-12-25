@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ProxyEndpoint name="default">
+  <PreFlow name="PreFlow">
+    <Request>
+      <Step>
+        <Name>FC-Authenticate</Name>
+      </Step>
+    </Request>
+    <Response/>
+  </PreFlow>
+  <Flows>
+    <Flow name="generateContent">
+      <Condition>(proxy.pathsuffix MatchesPath "/models/*") and (request.verb = "POST")</Condition>
+      <Request>
+        <Step>
+          <Name>OA-RequireInvoke</Name>
+        </Step>
+        <Step>
+          <Name>EV-Model</Name>
+        </Step>
+        <Step>
+          <Name>AM-PromptHash</Name>
+        </Step>
+        <Step>
+          <Name>LC-Answer</Name>
+        </Step>
+        <Step>
+          <Name>PTL-Prompt</Name>
+          <Condition>lookupcache.LC-Answer.cachehit != true</Condition>
+        </Step>
+        <Step>
+          <Name>LTQ-Enforce</Name>
+          <Condition>lookupcache.LC-Answer.cachehit != true</Condition>
+        </Step>
+      </Request>
+      <Response>
+        <Step>
+          <Name>AM-CachedAnswer</Name>
+          <Condition>lookupcache.LC-Answer.cachehit = true</Condition>
+        </Step>
+        <Step>
+          <Name>LTQ-Count</Name>
+          <Condition>lookupcache.LC-Answer.cachehit != true and response.status.code = 200</Condition>
+        </Step>
+        <Step>
+          <Name>PC-Answer</Name>
+          <Condition>lookupcache.LC-Answer.cachehit != true and response.status.code = 200</Condition>
+        </Step>
+      </Response>
+    </Flow>
+    <Flow name="notFound">
+      <Request>
+        <Step>
+          <Name>RF-NoSuchOperation</Name>
+        </Step>
+      </Request>
+      <Response>
+      </Response>
+    </Flow>
+  </Flows>
+  <PostFlow name="PostFlow">
+    <Request/>
+    <Response>
+    </Response>
+  </PostFlow>
+  <HTTPProxyConnection>
+    <BasePath>/llm/v1</BasePath>
+  </HTTPProxyConnection>
+  <RouteRule name="cached">
+    <Condition>lookupcache.LC-Answer.cachehit = true</Condition>
+  </RouteRule>
+  <RouteRule name="default">
+    <TargetEndpoint>default</TargetEndpoint>
+  </RouteRule>
+</ProxyEndpoint>

@@ -1,0 +1,128 @@
+[
+  {
+    "name": "reader-agent",
+    "displayName": "reader-agent",
+    "developerEmail": "agents@example.com",
+    "callbackUrl": "",
+    "expiryType": "never",
+    "apiProducts": [
+      "fleet-read",
+      "orders-read",
+      "llm-standard"
+    ],
+    "credentials": [
+      {
+        "consumerKey": "reader-agent-key",
+        "consumerSecret": "reader-agent-test-secret",
+        "apiProducts": [
+          {
+            "apiproduct": "fleet-read",
+            "status": "approved"
+          },
+          {
+            "apiproduct": "orders-read",
+            "status": "approved"
+          },
+          {
+            "apiproduct": "llm-standard",
+            "status": "approved"
+          }
+        ],
+        "status": "approved"
+      }
+    ],
+    "attributes": []
+  },
+  {
+    "name": "operator-agent",
+    "displayName": "operator-agent",
+    "developerEmail": "agents@example.com",
+    "callbackUrl": "",
+    "expiryType": "never",
+    "apiProducts": [
+      "fleet-read",
+      "fleet-control",
+      "orders-read"
+    ],
+    "credentials": [
+      {
+        "consumerKey": "operator-agent-key",
+        "consumerSecret": "operator-agent-test-secret",
+        "apiProducts": [
+          {
+            "apiproduct": "fleet-read",
+            "status": "approved"
+          },
+          {
+            "apiproduct": "fleet-control",
+            "status": "approved"
+          },
+          {
+            "apiproduct": "orders-read",
+            "status": "approved"
+          }
+        ],
+        "status": "approved"
+      }
+    ],
+    "attributes": []
+  },
+  {
+    "name": "support-agent",
+    "displayName": "support-agent",
+    "developerEmail": "agents@example.com",
+    "callbackUrl": "",
+    "expiryType": "never",
+    "apiProducts": [
+      "orders-read",
+      "orders-contacts"
+    ],
+    "credentials": [
+      {
+        "consumerKey": "support-agent-key",
+        "consumerSecret": "support-agent-test-secret",
+        "apiProducts": [
+          {
+            "apiproduct": "orders-read",
+            "status": "approved"
+          },
+          {
+            "apiproduct": "orders-contacts",
+            "status": "approved"
+          }
+        ],
+        "status": "approved"
+      }
+    ],
+    "attributes": []
+  },
+  {
+    "name": "trial-agent",
+    "displayName": "trial-agent",
+    "developerEmail": "agents@example.com",
+    "callbackUrl": "",
+    "expiryType": "never",
+    "apiProducts": [
+      "fleet-trial",
+      "llm-trial"
+    ],
+    "credentials": [
+      {
+        "consumerKey": "trial-agent-key",
+        "consumerSecret": "trial-agent-test-secret",
+        "apiProducts": [
+          {
+            "apiproduct": "fleet-trial",
+            "status": "approved"
+          },
+          {
+            "apiproduct": "llm-trial",
+            "status": "approved"
+          }
+        ],
+        "status": "approved"
+      }
+    ],
+    "attributes": []
+  }
+]

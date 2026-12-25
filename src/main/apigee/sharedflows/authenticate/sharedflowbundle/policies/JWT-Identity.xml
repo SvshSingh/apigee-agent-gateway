@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenerateJWT name="JWT-Identity">
+  <Algorithm>HS256</Algorithm>
+  <SecretKey>
+    <Value ref="private.jwt_key"/>
+  </SecretKey>
+  <Issuer>apigee-agent-gateway</Issuer>
+  <Audience>backends</Audience>
+  <Subject ref="developer.app.name"/>
+  <ExpiresIn>60s</ExpiresIn>
+  <AdditionalClaims>
+    <Claim name="scope" ref="scope"/>
+  </AdditionalClaims>
+  <OutputVariable>gateway.identity</OutputVariable>
+</GenerateJWT>

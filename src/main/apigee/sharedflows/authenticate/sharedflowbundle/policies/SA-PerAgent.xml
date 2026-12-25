@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SpikeArrest name="SA-PerAgent">
+  <Identifier ref="client_id"/>
+  <Rate>30ps</Rate>
+  <UseEffectiveCount>true</UseEffectiveCount>
+</SpikeArrest>

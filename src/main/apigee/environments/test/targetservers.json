@@ -1,0 +1,23 @@
+[
+  {
+    "name": "fleet",
+    "host": "host.docker.internal",
+    "port": 9001,
+    "isEnabled": true,
+    "protocol": "HTTP"
+  },
+  {
+    "name": "orders",
+    "host": "host.docker.internal",
+    "port": 9002,
+    "isEnabled": true,
+    "protocol": "HTTP"
+  },
+  {
+    "name": "llm",
+    "host": "host.docker.internal",
+    "port": 9003,
+    "isEnabled": true,
+    "protocol": "HTTP"
+  }
+]

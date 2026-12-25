@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<APIProxy revision="1" name="fleet-v1">
+  <DisplayName>fleet-v1</DisplayName>
+  <Description>Fleet API. Reading needs fleet.read; commanding a robot needs fleet.write.</Description>
+  <BasePaths>/fleet/v1</BasePaths>
+</APIProxy>

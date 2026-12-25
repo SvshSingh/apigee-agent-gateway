@@ -1,0 +1,21 @@
+{
+  "proxies": [
+    {
+      "name": "oauth-v1"
+    },
+    {
+      "name": "fleet-v1"
+    },
+    {
+      "name": "orders-v1"
+    },
+    {
+      "name": "llm-v1"
+    }
+  ],
+  "sharedflows": [
+    {
+      "name": "authenticate"
+    }
+  ]
+}

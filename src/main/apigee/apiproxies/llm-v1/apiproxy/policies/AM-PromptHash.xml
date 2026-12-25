@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AssignMessage name="AM-PromptHash">
+  <AssignVariable>
+    <Name>llm.prompt_hash</Name>
+    <Template>{sha256Hex(request.content)}</Template>
+  </AssignVariable>
+</AssignMessage>

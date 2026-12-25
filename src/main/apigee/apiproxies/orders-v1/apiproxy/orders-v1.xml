@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<APIProxy revision="1" name="orders-v1">
+  <DisplayName>orders-v1</DisplayName>
+  <Description>Orders API over REST and GraphQL. Customer contact details are masked unless the token has orders.pii.</Description>
+  <BasePaths>/orders/v1</BasePaths>
+</APIProxy>

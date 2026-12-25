@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharedFlow name="default">
+  <Step>
+    <Name>OA-VerifyToken</Name>
+  </Step>
+  <Step>
+    <Name>SA-PerAgent</Name>
+  </Step>
+  <Step>
+    <Name>Q-PerProduct</Name>
+  </Step>
+  <Step>
+    <Name>KVM-SigningKey</Name>
+  </Step>
+  <Step>
+    <Name>JWT-Identity</Name>
+  </Step>
+  <Step>
+    <Name>AM-BackendHeaders</Name>
+  </Step>
+</SharedFlow>

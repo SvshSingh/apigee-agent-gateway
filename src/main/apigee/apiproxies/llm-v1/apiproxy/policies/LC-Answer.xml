@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LookupCache name="LC-Answer">
+  <CacheKey>
+    <Prefix>llm-v1</Prefix>
+    <KeyFragment ref="client_id"/>
+    <KeyFragment ref="llm.model"/>
+    <KeyFragment ref="llm.prompt_hash"/>
+  </CacheKey>
+  <Scope>Exclusive</Scope>
+  <AssignTo>llm.cached_answer</AssignTo>
+</LookupCache>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PopulateCache name="PC-Answer">
+  <CacheKey>
+    <Prefix>llm-v1</Prefix>
+    <KeyFragment ref="client_id"/>
+    <KeyFragment ref="llm.model"/>
+    <KeyFragment ref="llm.prompt_hash"/>
+  </CacheKey>
+  <Scope>Exclusive</Scope>
+  <ExpirySettings>
+    <TimeoutInSeconds>300</TimeoutInSeconds>
+  </ExpirySettings>
+  <Source>response.content</Source>
+</PopulateCache>
