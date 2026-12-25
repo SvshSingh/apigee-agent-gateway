@@ -1,0 +1,26 @@
+{
+  "direct": {
+    "p50_ms": 1.0,
+    "p95_ms": 1.7,
+    "requests": 300
+  },
+  "through_gateway": {
+    "p50_ms": 22.1,
+    "p95_ms": 45.6,
+    "requests": 300
+  },
+  "added_by_gateway": {
+    "p50_ms": 21.1,
+    "p95_ms": 43.9
+  },
+  "llm_cache": {
+    "calls": 60,
+    "distinct_prompts": 20,
+    "hits": 40,
+    "reached_model": 20,
+    "p50_miss_ms": 432.5,
+    "p50_hit_ms": 18.2,
+    "tokens_without_cache": 2880,
+    "tokens_with_cache": 960
+  }
+}
