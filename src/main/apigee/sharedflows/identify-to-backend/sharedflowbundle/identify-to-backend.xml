@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharedFlowBundle revision="1" name="identify-to-backend">
+  <DisplayName>identify-to-backend</DisplayName>
+  <Description>Replaces the caller's token with a signed, one-minute identity that only the backends accept.</Description>
+</SharedFlowBundle>

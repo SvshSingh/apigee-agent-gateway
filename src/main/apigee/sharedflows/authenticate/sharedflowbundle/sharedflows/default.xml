@@ -9,13 +9,4 @@
   <Step>
     <Name>Q-PerProduct</Name>
   </Step>
-  <Step>
-    <Name>KVM-SigningKey</Name>
-  </Step>
-  <Step>
-    <Name>JWT-Identity</Name>
-  </Step>
-  <Step>
-    <Name>AM-BackendHeaders</Name>
-  </Step>
 </SharedFlow>

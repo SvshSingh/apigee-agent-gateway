@@ -26,7 +26,8 @@ def test_made_up_token(anonymous):
 
 
 def test_wrong_secret(anonymous):
-    r = anonymous.post("/oauth/v1/token", auth=(credentials("reader-agent")[0], "wrong"), data={"grant_type": "client_credentials"})
+    r = anonymous.post("/oauth/v1/token", auth=(credentials("reader-agent")[0], "wrong"),
+                       data={"grant_type": "client_credentials"})
     assert r.status_code == 401
 
 

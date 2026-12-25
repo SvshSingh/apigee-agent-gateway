@@ -21,7 +21,7 @@ jobs:
         run: |
           npm install -g --silent apigeelint@2.85.1
           for d in src/main/apigee/apiproxies/*/apiproxy; do apigeelint -s "$d" -f unix.js --profile apigeex || fail=1; done
-          apigeelint -s src/main/apigee/sharedflows/authenticate/sharedflowbundle -f unix.js --profile apigeex -e PO035 || fail=1
+          for d in src/main/apigee/sharedflows/*/sharedflowbundle; do apigeelint -s "$d" -f unix.js --profile apigeex -e PO035 || fail=1; done
           exit ${fail:-0}
   gateway:
     runs-on: ubuntu-latest

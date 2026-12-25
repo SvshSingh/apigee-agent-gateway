@@ -16,6 +16,9 @@
   "sharedflows": [
     {
       "name": "authenticate"
+    },
+    {
+      "name": "identify-to-backend"
     }
   ]
 }
