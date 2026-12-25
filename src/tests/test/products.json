@@ -27,7 +27,17 @@
               "methods": [
                 "GET"
               ]
-            },
+            }
+          ],
+          "quota": {
+            "limit": "1200",
+            "interval": "1",
+            "timeUnit": "minute"
+          }
+        },
+        {
+          "apiSource": "fleet-v1",
+          "operations": [
             {
               "resource": "/robots/*",
               "methods": [
@@ -111,7 +121,17 @@
               "methods": [
                 "GET"
               ]
-            },
+            }
+          ],
+          "quota": {
+            "limit": "1200",
+            "interval": "1",
+            "timeUnit": "minute"
+          }
+        },
+        {
+          "apiSource": "orders-v1",
+          "operations": [
             {
               "resource": "/orders/*",
               "methods": [
@@ -172,7 +192,17 @@
               "methods": [
                 "GET"
               ]
-            },
+            }
+          ],
+          "quota": {
+            "limit": "1200",
+            "interval": "1",
+            "timeUnit": "minute"
+          }
+        },
+        {
+          "apiSource": "orders-v1",
+          "operations": [
             {
               "resource": "/orders/*",
               "methods": [
@@ -337,7 +367,17 @@
               "methods": [
                 "GET"
               ]
-            },
+            }
+          ],
+          "quota": {
+            "limit": "5",
+            "interval": "1",
+            "timeUnit": "minute"
+          }
+        },
+        {
+          "apiSource": "fleet-v1",
+          "operations": [
             {
               "resource": "/robots/*",
               "methods": [
