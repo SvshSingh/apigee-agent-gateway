@@ -44,6 +44,11 @@ resource "kubernetes_secret" "gateway_key" {
 resource "kubernetes_deployment" "service" {
   for_each = local.services
 
+  timeouts {
+    create = "2m"
+    update = "2m"
+  }
+
   metadata {
     name      = each.key
     namespace = kubernetes_namespace.backends.metadata[0].name

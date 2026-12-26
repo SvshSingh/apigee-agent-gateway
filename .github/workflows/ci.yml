@@ -47,19 +47,19 @@ jobs:
         run: mvn -q -B -f callouts/prompt-redactor/pom.xml package
       - uses: hashicorp/setup-terraform@v3
         with: {terraform_wrapper: false}
-      - name: Start the Apigee emulator
-        run: python -m tools.gateway start
       - name: Run the backends on Kubernetes
         env:
           TF_VAR_gateway_jwt_key: local-test-key-not-a-real-secret-0123456789
         run: |
-          kind create cluster --name gateway --config infra/kind.yaml
+          kind create cluster --name gateway --config infra/kind.yaml --wait 90s
           docker build -q -t gateway-backends:local .
           kind load docker-image gateway-backends:local --name gateway
           terraform -chdir=infra/backends init -input=false > /dev/null
           terraform -chdir=infra/backends apply -auto-approve -input=false
           kubectl --context kind-gateway -n backends get deploy,pod,svc
           terraform -chdir=infra/backends plan -detailed-exitcode -input=false > /dev/null
+      - name: Start the Apigee emulator
+        run: python -m tools.gateway start
       - run: python -m tools.gateway deploy
       - run: pytest -q -m gateway
       - run: python -m tools.measure
@@ -68,6 +68,9 @@ jobs:
       - name: Logs
         if: failure()
         run: |
-          kubectl --context kind-gateway -n backends describe pods | tail -60
-          kubectl --context kind-gateway -n backends logs --all-containers --prefix -l "app in (fleet,orders,llm)" --tail 20
-          docker logs apigee-agent-gateway 2>&1 | grep -iE "error|exception|fail|invalid|unknown" | tail -60
+          k="kubectl --context kind-gateway"
+          $k get pods -A
+          $k -n backends describe rs | grep -A12 -E "Conditions|Events" | head -40
+          $k -n backends get events --sort-by=.lastTimestamp | tail -20
+          $k -n backends logs --all-containers --prefix -l "app in (fleet,orders,llm)" --tail 15
+          docker logs apigee-agent-gateway 2>&1 | grep -E '"severity":"(SEVERE|ERROR)"' | grep -v api_security_actions | grep -v RepositoryFactory | cut -c1-600 | tail -15
