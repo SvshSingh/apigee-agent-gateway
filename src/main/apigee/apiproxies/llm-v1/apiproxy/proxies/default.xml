@@ -9,14 +9,46 @@
     <Response/>
   </PreFlow>
   <Flows>
-    <Flow name="generateContent">
-      <Condition>(proxy.pathsuffix MatchesPath "/models/*") and (request.verb = "POST")</Condition>
+    <Flow name="streamGenerateContent">
+      <Condition>(proxy.pathsuffix Matches "/models/*:streamGenerateContent") and (request.verb = "POST")</Condition>
       <Request>
         <Step>
           <Name>OA-RequireInvoke</Name>
         </Step>
         <Step>
           <Name>EV-Model</Name>
+        </Step>
+        <Step>
+          <Name>JC-RedactPrompt</Name>
+        </Step>
+        <Step>
+          <Name>RF-InvalidPrompt</Name>
+          <Condition>redact.invalid = true</Condition>
+        </Step>
+        <Step>
+          <Name>PTL-Prompt</Name>
+        </Step>
+        <Step>
+          <Name>LTQ-Enforce</Name>
+        </Step>
+      </Request>
+      <Response/>
+    </Flow>
+    <Flow name="generateContent">
+      <Condition>(proxy.pathsuffix Matches "/models/*:generateContent") and (request.verb = "POST")</Condition>
+      <Request>
+        <Step>
+          <Name>OA-RequireInvoke</Name>
+        </Step>
+        <Step>
+          <Name>EV-Model</Name>
+        </Step>
+        <Step>
+          <Name>JC-RedactPrompt</Name>
+        </Step>
+        <Step>
+          <Name>RF-InvalidPrompt</Name>
+          <Condition>redact.invalid = true</Condition>
         </Step>
         <Step>
           <Name>AM-PromptHash</Name>
@@ -68,6 +100,10 @@
   </HTTPProxyConnection>
   <RouteRule name="cached">
     <Condition>lookupcache.LC-Answer.cachehit = true</Condition>
+  </RouteRule>
+  <RouteRule name="stream">
+    <Condition>(proxy.pathsuffix Matches "/models/*:streamGenerateContent") and (request.verb = "POST")</Condition>
+    <TargetEndpoint>stream</TargetEndpoint>
   </RouteRule>
   <RouteRule name="default">
     <TargetEndpoint>default</TargetEndpoint>

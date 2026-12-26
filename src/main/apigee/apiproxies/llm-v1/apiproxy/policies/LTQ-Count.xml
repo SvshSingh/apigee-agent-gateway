@@ -9,6 +9,7 @@
       <TimeUnit>minute</TimeUnit>
     </DefaultConfig>
   </UseQuotaConfigInAPIProduct>
+  <Identifier ref="client_id"/>
   <Distributed>true</Distributed>
   <Synchronous>true</Synchronous>
   <LLMTokenUsageSource>{jsonPath('$.usageMetadata.totalTokenCount',response.content,true)}</LLMTokenUsageSource>

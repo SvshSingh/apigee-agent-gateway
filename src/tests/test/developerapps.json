@@ -48,5 +48,16 @@
       "llm-trial"
     ],
     "attributes": []
+  },
+  {
+    "name": "stream-trial-agent",
+    "displayName": "stream-trial-agent",
+    "developerEmail": "agents@example.com",
+    "callbackUrl": "",
+    "expiryType": "never",
+    "apiProducts": [
+      "llm-trial"
+    ],
+    "attributes": []
   }
 ]

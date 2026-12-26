@@ -4,5 +4,6 @@
   <VariablePrefix>llm</VariablePrefix>
   <URIPath>
     <Pattern ignoreCase="false">/models/{model}:generateContent</Pattern>
+    <Pattern ignoreCase="false">/models/{model}:streamGenerateContent</Pattern>
   </URIPath>
 </ExtractVariables>

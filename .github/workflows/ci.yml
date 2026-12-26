@@ -17,6 +17,16 @@ jobs:
       - run: ruff check .
       - run: python -m tools.openapi --check
       - run: pytest -q -m "not gateway"
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 11, cache: maven}
+      - name: Build and test the Java policy
+        run: mvn -q -B -f callouts/prompt-redactor/pom.xml package
+      - uses: hashicorp/setup-terraform@v3
+      - name: Check Terraform
+        run: |
+          terraform -chdir=infra/backends fmt -check
+          terraform -chdir=infra/backends init -backend=false -input=false > /dev/null
+          terraform -chdir=infra/backends validate
       - name: Lint the Apigee bundles
         run: |
           npm install -g --silent apigeelint@2.85.1
@@ -31,10 +41,25 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip, cache-dependency-path: requirements.txt}
       - run: pip install -q -r requirements.txt
-      - name: Start backends and the Apigee emulator
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 11, cache: maven}
+      - name: Build and test the Java policy
+        run: mvn -q -B -f callouts/prompt-redactor/pom.xml package
+      - uses: hashicorp/setup-terraform@v3
+        with: {terraform_wrapper: false}
+      - name: Start the Apigee emulator
+        run: python -m tools.gateway start
+      - name: Run the backends on Kubernetes
+        env:
+          TF_VAR_gateway_jwt_key: local-test-key-not-a-real-secret-0123456789
         run: |
-          nohup python -m tools.serve > services.log 2>&1 &
-          python -m tools.gateway start
+          kind create cluster --name gateway --config infra/kind.yaml
+          docker build -q -t gateway-backends:local .
+          kind load docker-image gateway-backends:local --name gateway
+          terraform -chdir=infra/backends init -input=false > /dev/null
+          terraform -chdir=infra/backends apply -auto-approve -input=false
+          kubectl --context kind-gateway -n backends get deploy,pod,svc
+          terraform -chdir=infra/backends plan -detailed-exitcode -input=false > /dev/null
       - run: python -m tools.gateway deploy
       - run: pytest -q -m gateway
       - run: python -m tools.measure
@@ -43,5 +68,6 @@ jobs:
       - name: Logs
         if: failure()
         run: |
-          cat services.log
+          kubectl --context kind-gateway -n backends describe pods | tail -60
+          kubectl --context kind-gateway -n backends logs --all-containers --prefix -l "app in (fleet,orders,llm)" --tail 20
           docker logs apigee-agent-gateway 2>&1 | grep -iE "error|exception|fail|invalid|unknown" | tail -60

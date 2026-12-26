@@ -9,6 +9,7 @@ SCOPES = {
     "operator-agent": "fleet.read fleet.write orders.read",
     "support-agent": "orders.read orders.pii",
     "trial-agent": "fleet.read llm.invoke",
+    "stream-trial-agent": "llm.invoke",
 }
 
 

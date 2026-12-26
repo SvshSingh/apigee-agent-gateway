@@ -1,0 +1,9 @@
+# A one-node cluster whose service ports appear on the host, where the Apigee emulator can reach them.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane
+    extraPortMappings:
+      - {containerPort: 30001, hostPort: 9001}
+      - {containerPort: 30002, hostPort: 9002}
+      - {containerPort: 30003, hostPort: 9003}

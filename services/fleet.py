@@ -9,6 +9,11 @@ from services.auth import gateway_caller
 app = FastAPI(title="Fleet API", version="1.0.0", description="Status of warehouse robots, and commands to them.")
 
 
+@app.get("/healthz", include_in_schema=False)
+def healthz():
+    return {"ok": True}
+
+
 class Robot(BaseModel):
     id: str
     state: Literal["working", "charging", "idle", "stopped"]

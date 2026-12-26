@@ -4,3 +4,7 @@ __pycache__/
 .ruff_cache/
 dist/
 *.zip
+src/main/apigee/apiproxies/*/apiproxy/resources/java/
+callouts/*/target/
+.terraform/
+*.tfstate*

@@ -1,6 +1,8 @@
 """The rules, checked against a running Apigee runtime."""
+import json
 import os
 import sys
+import time
 import uuid
 from concurrent.futures import ThreadPoolExecutor
 
@@ -127,6 +129,43 @@ def test_repeated_prompt_is_answered_from_the_cache(agent):
     assert first.status_code == second.status_code == 200
     assert second.json() == first.json() and second.headers["x-cache"] == "hit"
     assert httpx.get("http://localhost:9003/calls").json()["count"] == before + 1
+
+
+def stream(client, text):
+    """Status, and the arrival time and data of each event."""
+    with client.http.stream("POST", "/llm/v1/models/gemini-flash:streamGenerateContent?alt=sse", json=prompt(text),
+                            headers={"Authorization": f"Bearer {client.token()}"}) as r:
+        data = (line[5:] for line in r.iter_lines() if line.startswith("data:"))
+        return r.status_code, [(time.perf_counter(), json.loads(d)) for d in data]
+
+
+def test_answers_are_streamed_not_buffered(agent):
+    status, events = stream(agent("reader-agent"), "hello")
+    assert status == 200 and len(events) == 4
+    # The model sends an event every 0.2 s. If the gateway held them back, they would arrive together.
+    assert events[-1][0] - events[0][0] > 0.4
+
+
+def test_streamed_tokens_count_towards_the_quota(agent):
+    codes = [stream(agent("stream-trial-agent"), "one two three four")[0] for _ in range(4)]
+    assert codes == [200, 200, 200, 429]
+
+
+# --- what the model sees
+
+def test_personal_data_never_reaches_the_model(agent):
+    text = "Mail a.k@example.com or +91 98000 00012, card 4111 1111 1111 1111"
+    r = agent("reader-agent").request("POST", "/llm/v1/models/gemini-flash:generateContent", json=prompt(text))
+    answer = r.json()["candidates"][0]["content"]["parts"][0]["text"]
+    assert answer == "Answer to: Mail [email] or [phone], card [card]"
+
+
+@pytest.mark.parametrize("method", ["generateContent", "streamGenerateContent"])
+def test_broken_prompt_is_refused(agent, method):
+    client = agent("reader-agent")
+    r = client.http.post(f"/llm/v1/models/gemini-flash:{method}", content=b'{"contents": [',
+                         headers={"Authorization": f"Bearer {client.token()}", "Content-Type": "application/json"})
+    assert r.status_code == 400
 
 
 # --- agents

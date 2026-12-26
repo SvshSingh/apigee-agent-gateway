@@ -9,6 +9,11 @@ from services.auth import gateway_caller
 app = FastAPI(title="Orders API", version="1.0.0", description="Warehouse orders. Contains customer contact details.")
 
 
+@app.get("/healthz", include_in_schema=False)
+def healthz():
+    return {"ok": True}
+
+
 class Customer(BaseModel):
     name: str
     email: str
