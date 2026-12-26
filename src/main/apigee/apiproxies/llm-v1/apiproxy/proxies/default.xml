@@ -19,7 +19,7 @@
           <Name>EV-Model</Name>
         </Step>
         <Step>
-          <Name>JC-RedactPrompt</Name>
+          <Name>Java-RedactPrompt</Name>
         </Step>
         <Step>
           <Name>RF-InvalidPrompt</Name>
@@ -44,7 +44,7 @@
           <Name>EV-Model</Name>
         </Step>
         <Step>
-          <Name>JC-RedactPrompt</Name>
+          <Name>Java-RedactPrompt</Name>
         </Step>
         <Step>
           <Name>RF-InvalidPrompt</Name>
