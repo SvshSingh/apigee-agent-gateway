@@ -97,6 +97,10 @@ def test_graphql_too_deep(agent):
 # --- how much
 
 def test_request_quota(agent):
+    # This quota restarts on the clock minute, so do not begin just before one.
+    left = 60 - time.time() % 60
+    if left < 10:
+        time.sleep(left + 1)
     codes = [agent("trial-agent").request("GET", "/fleet/v1/robots").status_code for _ in range(7)]
     assert codes == [200] * 5 + [429] * 2
 
